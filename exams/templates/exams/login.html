@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<style>
+    .login-wrapper {
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(18px);
+        border-radius: 20px;
+        padding: 40px 50px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        transition: all 0.4s ease;
+        margin: 0 auto;
+        max-width: 800px;
+    }
+
+    .login-wrapper:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    }
+
+    h2 {
+        font-weight: 700;
+        text-align: center;
+        color: #1a237e;
+        margin-bottom: 25px;
+        text-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .decor-line {
+        height: 3px;
+        width: 60px;
+        background: linear-gradient(90deg, #6a11cb, #2575fc);
+        border-radius: 2px;
+        margin: 0 auto 25px auto;
+    }
+
+    /* === Custom Input Styling === */
+    .form-group {
+        position: relative;
+        margin-bottom: 25px;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 14px 45px 14px 50px;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        background: rgba(255,255,255,0.85);
+        font-size: 1rem;
+        width: 100%;
+        transition: 0.3s;
+    }
+
+    .form-control:focus {
+        border-color: #6a11cb;
+        box-shadow: 0 0 0 0.25rem rgba(106,17,203,0.25);
+        background: rgba(255,255,255,0.95);
+    }
+
+    .form-group label {
+        position: absolute;
+        top: 12px;
+        left: 50px;
+        color: #555;
+        font-size: 0.95rem;
+        pointer-events: none;
+        transition: 0.2s ease all;
+        background: transparent;
+    }
+
+    .form-control:focus + label,
+    .form-control:not(:placeholder-shown) + label {
+        top: -8px;
+        left: 45px;
+        font-size: 0.85rem;
+        color: #6a11cb;
+        background: rgba(255, 255, 255, 0.85);
+        padding: 0 6px;
+        border-radius: 5px;
+    }
+
+    /* === Icons inside input === */
+    .form-group i {
+        position: absolute;
+        left: 18px;
+        top: 14px;
+        color: #6a11cb;
+        font-size: 1.2rem;
+    }
+
+    /* === Login Button === */
+    .btn-login {
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        width: 100%;
+        padding: 12px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: 0.4s ease;
+        box-shadow: 0 4px 15px rgba(106,17,203,0.25);
+    }
+
+    .btn-login:hover {
+        transform: translateY(-2px) scale(1.03);
+        background: linear-gradient(135deg, #2575fc, #6a11cb);
+        box-shadow: 0 6px 25px rgba(37,117,252,0.35);
+    }
+
+    /* === Bottom Text === */
+    .register-text {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 0.95rem;
+        color: #333;
+    }
+
+    .register-text a {
+        color: #6a11cb;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .register-text a:hover {
+        text-decoration: underline;
+        color: #2575fc;
+    }
+</style>
+
+<div class="login-wrapper">
+    <h2>Login to Continue Your Journey 🚀</h2>
+    <div class="decor-line"></div>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <!-- Username -->
+        <div class="form-group">
+            <i class="bi bi-person-circle"></i>
+            <input type="text" name="username" class="form-control" id="username" placeholder=" " required>
+            <label for="username">Username</label>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+            <i class="bi bi-lock-fill"></i>
+            <input type="password" name="password" class="form-control" id="password" placeholder=" " required>
+            <label for="password">Password</label>
+        </div>
+
+        <button type="submit" class="btn btn-login mt-3">Login</button>
+    </form>
+
+    <div class="register-text">
+        Don’t have an account? <a href="{% url 'register' %}">Register here</a>
+    </div>
+</div>
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load result_filters %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<style>
+    /* same CSS (unchanged) */
+    /* Completed = Green */
+.btn-completed {
+    background-color: #43a047 !important;
+    color: white !important;
+    border: none;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+/* Cancelled = Red */
+.btn-cancelled {
+    background-color: #dc3545 !important;
+    color: white !important;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+/* Take Exam = Blue */
+.btn-take {
+    background-color: #007bff !important;
+    color: white !important;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.btn-take:hover {
+    background-color: #0056b3 !important;
+}
+</style>
+
+<div class="dashboard-wrapper">
+    <div class="welcome-banner">
+        <h2>Welcome, {{ user.username }} 👋</h2>
+        <p>Ready to take your next step? Let’s get started 🚀</p>
+    </div>
+
+    <h4>📘 Available Exams</h4>
+    <div class="decor-line"></div>
+
+    <ul class="list-group">
+        {% for exam in exams %}
+            {% with res=results|result_for_exam:exam %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>{{ exam.title }}</strong><br>
+                    <small class="text-muted">{{ exam.course.name }} — {{ exam.date|date:"Y-m-d H:i" }}</small><br>
+
+                    {% if res %}
+                        {% with st=res.status|default:""|cut:""|lower %}
+                            {% if st == "passed" %}
+                                <span class="badge-status passed">✅ Passed</span>
+                            {% elif st == "failed" %}
+                                <span class="badge-status failed">❌ Failed</span>
+                            {% elif st == "cancelled" %}
+                                <span class="badge-status cancelled">🚫 Cancelled</span>
+                            {% else %}
+                                <span class="badge-status pending">🕓 Pending</span>
+                            {% endif %}
+                        {% endwith %}
+                    {% else %}
+                        <span class="badge-status pending">🕓 Pending</span>
+                    {% endif %}
+                </div>
+
+                {% if res %}
+                    {% with st=res.status|default:""|cut:""|lower %}
+                        {% if st == "cancelled" %}
+                            <button class="btn btn-cancelled btn-sm" disabled>Cancelled</button>
+                        {% elif st == "passed" or st == "failed" %}
+                            <button class="btn btn-completed btn-sm" disabled>Completed</button>
+                        {% else %}
+                            <a href="{% url 'take_exam' exam.id %}" class="btn btn-take btn-sm">Take Exam 📝</a>
+                        {% endif %}
+                    {% endwith %}
+                {% else %}
+                    <a href="{% url 'take_exam' exam.id %}" class="btn btn-take btn-sm">Take Exam 📝</a>
+                {% endif %}
+            </li>
+            {% endwith %}
+        {% empty %}
+            <p class="empty-msg">No exams available at the moment.</p>
+        {% endfor %}
+    </ul>
+
+    <div class="mt-4 text-center">
+        <a href="{% url 'view_results' %}" class="btn btn-secondary px-4 py-2">View Your Results 📊</a>
+    </div>
+</div>
+{% endblock %}
